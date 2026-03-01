@@ -13,3 +13,18 @@ server_socket.bind((host, port))
 #poner servidor en modo escucha
 server_socket.listen(5)
 print("Servidor escuchando en", host, ":", port)
+
+#aceptar conexion 
+client_socket, address = server_socket.accept()
+
+print("cliente conectado desde:", address)
+
+#recibir datos
+while True:
+    mensaje = client_socket.recv(1024)
+
+    if not mensaje:
+        print("Cliente desconectado")
+        break
+
+    print("Mensaje recibido:", mensaje.decode())
