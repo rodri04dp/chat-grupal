@@ -9,3 +9,7 @@ port = 5000
 
 #Asociar el socket a la IP y PUERTO
 server_socket.bind((host, port))
+
+#poner servidor en modo escucha
+server_socket.listen(5)
+print("Servidor escuchando en", host, ":", port)
