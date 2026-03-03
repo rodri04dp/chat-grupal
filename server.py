@@ -15,7 +15,9 @@ server_socket.listen(5)
 print("Servidor escuchando en", host, ":", port)
 
 #aceptar conexion 
-client_socket, address = server_socket.accept()
+while True:
+    client_socket, address = server_socket.accept()
+    print("Cliente conectado desde:", address)
 
 print("cliente conectado desde:", address)
 
