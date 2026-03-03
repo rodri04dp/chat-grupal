@@ -38,6 +38,15 @@ def manejar_cliente(client_scoket, address):
             clientes.remove(client_scoket)
             client_scoket.close()
             break
+        
+#Aceptar multples clientes
+while True:
+    client_socket, address = server_socket.accept()
+    
+    hilo = threading.Thread(target=manejar_cliente, args=(client_socket, address))
+    
+    hilo.start()
+    
 #aceptar conexion 
 while True:
     client_socket, address = server_socket.accept()
