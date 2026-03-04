@@ -1,34 +1,15 @@
-#importar libreiras 
+#para la comunicacion con el servidor
 import socket
 import threading
+#para crear la interfaz grafica
+import tkinter as tk
+from tkinter import scrolledtext
 
-#IP y PUERTO del servidor
-host = "127.0.0.1"
-port = 5000
+#crear ventana principal
+ventana = tk.Tk()
+ventana.title("Chat Grupal")
+ventana.geometry("500x400")
 
-#Crear socket 
-client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+#iniciar ventana
+ventana.mainloop()
 
-#conectarse al servidor
-client_socket.connect((host, port))
-
-print("Conectado al servidor")
-
-#Funcion para recibir mensajes del servidor
-def recibir_mensajes():
-    while True:
-        try:
-            mensaje = client_socket.recv(1024)
-            print(mensaje.decode())
-        except:
-            print("Desconectado del servidor")
-            break
-
-#hilo para recibir mensajes
-hilo_recibir = threading.Thread(target=recibir_mensajes)
-hilo_recibir.start()
-
-#Enviar mensajes al servidor
-while True:
-    mensaje = input()
-    client_socket.send(mensaje.encode())
