@@ -16,39 +16,52 @@ server_socket.listen(5)
 print("Servidor escuchando en", host, ":", port)
 
 #lista para guardar a los clientes
-clientes = []
+clientes = {}
 
 #enviar mensaje a todos al mismo tiempo
 def broadcast(mensaje, cliente_emisor):
-    for cliente in clientes:
+    for cliente in list(clientes.keys()):
         if cliente != cliente_emisor:
            try:
               cliente.send(mensaje)
            except:
              cliente.close()
-             clientes.remove(cliente)
+             del clientes[cliente]
             
 #funcion para manejar cada cliente
 def manejar_cliente(client_socket, address):
     print("cliente conectado desde:", address)
-    clientes.append(client_socket)
+    
+    nombre = client_socket.recv(1024).decode()
+    clientes[client_socket] = nombre
+    
+    mensaje_bienvenida = f"[{nombre}] se ha unido al chat".encode()
+    broadcast(mensaje_bienvenida, client_socket)
     
     while True:
         try:
             mensaje = client_socket.recv(1024)
             
             if not mensaje:
-                print("Cliente desconectado", address)
-                clientes.remove(client_socket)
-                client_socket.close()
                 break
-            print("Mensaje recibido:",mensaje.decode())
-            broadcast(mensaje, client_socket)
+            
+            nombre = clientes[client_socket]
+            mensaje_formateado = f"[{nombre}]: {mensaje.decode()}".encode()
+            
+            print(mensaje_formateado.decode())
+            broadcast(mensaje_formateado, client_socket)
             
         except:
-            clientes.remove(client_socket)
-            client_socket.close()
             break
+    if client_socket in clientes:
+       nombre = clientes [client_socket]
+       mensaje_salida = f"[{nombre}] ha salido del chat".encode()
+       broadcast(mensaje_salida, client_socket)
+            
+       del clientes[client_socket]
+            
+       client_socket.close()
+       print("Cliente desconectado:", address)
         
 #Aceptar multples clientes
 while True:
