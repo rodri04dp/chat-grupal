@@ -8,3 +8,18 @@ port = 5000
 
 #Crear socket 
 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+#conectarse al servidor
+client_socket.connect((host, port))
+
+print("Conectado al servidor")
+
+#Funcion para recibir mensajes del servidor
+def recibir_mensajes():
+    while True:
+        try:
+            mensaje = client_socket.recv(1024)
+            print(mensaje.decode())
+        except:
+            print("Desconectado del servidor")
+            break
