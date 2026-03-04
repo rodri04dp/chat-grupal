@@ -23,3 +23,12 @@ def recibir_mensajes():
         except:
             print("Desconectado del servidor")
             break
+
+#hilo para recibir mensajes
+hilo_recibir = threading.Thread(target=recibir_mensajes)
+hilo_recibir.start()
+
+#Enviar mensajes al servidor
+while True:
+    mensaje = input()
+    client_socket.send(mensaje.encode())
