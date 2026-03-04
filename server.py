@@ -21,12 +21,12 @@ clientes = []
 #enviar mensaje a todos al mismo tiempo
 def broadcast(mensaje, cliente_emisor):
     for cliente in clientes:
-        if cliente != cliente_emisor
-        try:
-            cliente.send(mensaje)
-        except:
-            cliente.close()
-            clientes.remove(cliente)
+        if cliente != cliente_emisor:
+           try:
+              cliente.send(mensaje)
+           except:
+             cliente.close()
+             clientes.remove(cliente)
             
 #funcion para manejar cada cliente
 def manejar_cliente(client_socket, address):
