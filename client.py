@@ -5,10 +5,39 @@ import threading
 import tkinter as tk
 from tkinter import scrolledtext
 
+client_socket = None
+nombre = ""
+
+#funcion para conectar a la red
+def conectar():
+    global client_socket
+    global nombre
+    
+    nombre = entrada_nombre.get()
+    host = entrada_ip.get()
+    
+    if nombre == "":
+        return
+    
+    client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    
+    try:
+        client_socket.connect((host, 5000))
+    except:
+        return
+    
+    client_socket.send(nombre.encode())
+    
+    frame_login.pack_forget()
+    frame_chat.pack(fill= "both", expand=True)
+    
+    hilo = threading.Thread(target=recibir_mensajes)
+    hilo.start() 
+
 #crear ventana principal
 ventana = tk.Tk()
 ventana.title("Chat Grupal")
-ventana.geometry("500x400")
+ventana.geometry("600x400")
 
 #iniciar ventana
 ventana.mainloop()
