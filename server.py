@@ -17,6 +17,9 @@ print("Servidor escuchando en", host, ":", port)
 
 #lista para guardar a los clientes
 clientes = {}
+#Guardar el historial
+historial = []
+
 
 #enviar mensaje a todos al mismo tiempo
 def broadcast(mensaje, cliente_emisor):
@@ -47,6 +50,8 @@ def manejar_cliente(client_socket, address):
             
             nombre = clientes[client_socket]
             mensaje_formateado = f"[{nombre}]: {mensaje.decode()}".encode()
+            #guardar cada mensaje del historial
+            historial.append(mensaje_formateado)
             
             print(mensaje_formateado.decode())
             broadcast(mensaje_formateado, client_socket)
