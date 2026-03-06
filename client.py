@@ -33,6 +33,35 @@ def conectar():
     
     hilo = threading.Thread(target=recibir_mensajes)
     hilo.start() 
+    
+#funcion para recibir mensajes
+def recibir_mensajes():
+    
+    while True:
+        try:
+            mensaje = client_socket.recv(1024).decode()
+            if mensaje.startswith("USERS:"):
+                usuarios = mensaje.replace("USERS:", "").split(",")
+                lista_usuarios.delete(0, tk.END)
+                for u in usuarios:
+                    lista_usuarios.insert(tk.END, u)
+                else:
+                    area_chat.insert(tk.END, mensaje + "\n")
+                    area_chat.yview(tk.END)
+        except:
+             break
+         
+#funcion para enviar mensaje
+def enviar_mensaje(event=None):
+
+    mensaje = entrada_mensaje.get()
+
+    if mensaje == "":
+        return
+
+    client_socket.send(mensaje.encode())
+    entrada_mensaje.delete(0, tk.END)
+    
 
 #crear ventana principal
 ventana = tk.Tk()
