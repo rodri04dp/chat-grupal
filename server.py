@@ -57,6 +57,10 @@ def manejar_cliente(client_socket, address):
             #guardar cada mensaje del historial
             historial.append(mensaje_formateado)
             
+            #muestra los ultimos 50 mensajes del historial cuando un nuevo usuario se une
+            if len(historial) > 50:
+                historial.pop(0)
+            
             print(mensaje_formateado.decode())
             broadcast(mensaje_formateado, client_socket)
             
