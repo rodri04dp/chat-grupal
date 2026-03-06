@@ -38,6 +38,10 @@ def manejar_cliente(client_socket, address):
     nombre = client_socket.recv(1024).decode()
     clientes[client_socket] = nombre
     
+    #enviar el historial al nuevo usuario
+    for msg in historial:
+        client_socket.send(msg)
+    
     mensaje_bienvenida = f"[{nombre}] se ha unido al chat".encode()
     broadcast(mensaje_bienvenida, client_socket)
     
