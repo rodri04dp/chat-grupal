@@ -31,7 +31,7 @@ def conectar():
     frame_login.pack_forget()
     frame_chat.pack(fill= "both", expand=True)
     
-    hilo = threading.Thread(target=recibir_mensajes)
+    hilo = threading.Thread(target=recibir_mensajes, daemon=True)
     hilo.start() 
     
 #funcion para recibir mensajes
@@ -45,9 +45,9 @@ def recibir_mensajes():
                 lista_usuarios.delete(0, tk.END)
                 for u in usuarios:
                     lista_usuarios.insert(tk.END, u)
-                else:
-                    area_chat.insert(tk.END, mensaje + "\n")
-                    area_chat.yview(tk.END)
+            else:
+               area_chat.insert(tk.END, mensaje + "\n")
+               area_chat.yview(tk.END)
         except:
              break
          
