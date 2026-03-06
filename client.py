@@ -68,6 +68,26 @@ ventana = tk.Tk()
 ventana.title("Chat Grupal")
 ventana.geometry("600x400")
 
+#Para iniciar sesion
+frame_login = tk.Frame(ventana)
+frame_login.pack(expand=True)
+
+label_nombre = tk.Label(frame_login, text="Nombre")
+label_nombre.pack()
+
+entrada_nombre = tk.Entry(frame_login)
+entrada_nombre.pack()
+
+label_ip = tk.Label(frame_login, text="IP del servidor")
+label_ip.pack()
+
+entrada_ip = tk.Entry(frame_login)
+entrada_ip.insert(0,"127.0.0.1")
+entrada_ip.pack()
+
+boton_conectar = tk.Button(frame_login, text="Conectar", command=conectar)
+boton_conectar.pack(pady=10)
+
 #iniciar ventana
 ventana.mainloop()
 
