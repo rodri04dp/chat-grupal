@@ -88,6 +88,26 @@ entrada_ip.pack()
 boton_conectar = tk.Button(frame_login, text="Conectar", command=conectar)
 boton_conectar.pack(pady=10)
 
+#creacion del chat
+frame_chat = tk.Frame(ventana)
+
+area_chat = scrolledtext.ScrolledText(frame_chat)
+area_chat.pack(side="left", fill="both", expand=True)
+
+lista_usuarios = tk.Listbox(frame_chat, width=20)
+lista_usuarios.pack(side="right", fill="y")
+
+frame_mensaje = tk.Frame(ventana)
+
+entrada_mensaje = tk.Entry(frame_mensaje)
+entrada_mensaje.pack(side="left", fill="x", expand=True)
+entrada_mensaje.bind("<Return>", enviar_mensaje)
+
+boton_enviar = tk.Button(frame_mensaje, text="Enviar", command=enviar_mensaje)
+boton_enviar.pack(side="right")
+
+frame_mensaje.pack(fill="x")
+
 #iniciar ventana
 ventana.mainloop()
 
